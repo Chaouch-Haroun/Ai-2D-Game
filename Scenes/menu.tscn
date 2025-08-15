@@ -1,0 +1,163 @@
+[gd_scene load_steps=9 format=3 uid="uid://cmn4wpariv2tm"]
+
+[ext_resource type="Script" path="res://Scripts/menu.gd" id="1_2ck5m"]
+[ext_resource type="Texture2D" uid="uid://cvt860jpdd3go" path="res://Textures/black-stone-texture.jpg" id="1_v670c"]
+[ext_resource type="FontFile" uid="uid://k66sv7diexak" path="res://Textures/DeathMohawk_PERSONAL_USE_ONLY.otf" id="2_00l6p"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_co7ir"]
+texture = ExtResource("1_v670c")
+modulate_color = Color(0.325441, 0.325441, 0.325441, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3h1ei"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ey6gr"]
+bg_color = Color(0.954707, 0, 0, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0, 0, 0.192157)
+shadow_size = 7
+shadow_offset = Vector2(0, 3.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfp5q"]
+bg_color = Color(0.559524, 0, 0, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0, 0, 0.192157)
+shadow_size = 7
+shadow_offset = Vector2(0, 3.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwkqb"]
+bg_color = Color(1, 0.815591, 0.784714, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0, 0, 0.192157)
+shadow_size = 7
+shadow_offset = Vector2(0, 3.5)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ck5m")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_co7ir")
+
+[node name="BoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -97.0
+offset_right = 204.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 17
+
+[node name="Horror Mode" type="Button" parent="BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3h1ei")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ey6gr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bfp5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qwkqb")
+text = "Horror Mode"
+
+[node name="Options" type="Button" parent="BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3h1ei")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ey6gr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bfp5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qwkqb")
+text = "Options"
+
+[node name="Quit" type="Button" parent="BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3h1ei")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ey6gr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bfp5q")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qwkqb")
+text = "Quit"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = -242.0
+offset_right = 231.0
+offset_bottom = -147.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_fonts/font = ExtResource("2_00l6p")
+theme_override_font_sizes/font_size = 169
+text = "Orbs
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -418.0
+offset_top = 181.0
+offset_right = 417.0
+offset_bottom = 298.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/shadow_offset_x = 6
+theme_override_font_sizes/font_size = 41
+text = "U need to collect 8 orbs to win.
+Good Luck!
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BoxContainer/Horror Mode" to="." method="_on_horror_mode_pressed"]
+[connection signal="pressed" from="BoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="BoxContainer/Quit" to="." method="_on_quit_pressed"]

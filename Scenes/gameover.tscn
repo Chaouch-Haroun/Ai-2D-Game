@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjocrd17gmi3s"]
+
+[ext_resource type="Script" path="res://Scripts/gameover.gd" id="1_xlgdr"]
+[ext_resource type="Texture2D" uid="uid://cvt860jpdd3go" path="res://Textures/black-stone-texture.jpg" id="2_548c2"]
+[ext_resource type="FontFile" uid="uid://k66sv7diexak" path="res://Textures/DeathMohawk_PERSONAL_USE_ONLY.otf" id="2_gj4uk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tu8ei"]
+font = ExtResource("2_gj4uk")
+font_size = 256
+font_color = Color(0.741656, 0, 0.238004, 1)
+outline_size = 16
+shadow_size = 32
+shadow_color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prwjx"]
+texture = ExtResource("2_548c2")
+modulate_color = Color(0.665511, 0.0680999, 0.308918, 1)
+
+[node name="Gameover" type="CanvasLayer"]
+script = ExtResource("1_xlgdr")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 365.0
+offset_top = 150.0
+offset_right = -364.0
+offset_bottom = -434.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Game Over"
+label_settings = SubResource("LabelSettings_tu8ei")
+horizontal_alignment = 1
+
+[node name="retry" type="Button" parent="."]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 365.0
+offset_top = 308.0
+offset_right = -364.0
+offset_bottom = -276.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[node name="exit" type="Button" parent="."]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 365.0
+offset_top = 389.0
+offset_right = -364.0
+offset_bottom = -195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_prwjx")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 193.0
+offset_top = 510.0
+offset_right = 945.0
+offset_bottom = 578.0
+theme_override_font_sizes/font_size = 49
+text = "Credits:  Lev Haroun Abduljabar"
+
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
